@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>For My Best Friend ❤️</title>  
+    <link rel="preconnect" href="https://fonts.googleapis.com">  
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>  
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">  
+    <style>  
+        :root {  
+            --primary: #ff758c;  
+            --secondary: #ff7eb3;  
+            --glass: rgba(255, 255, 255, 0.2);  
+            --text: #4a4a4a;  
+        }  * { margin: 0; padding: 0; box-sizing: border-box; }  
+      
+    body {  
+        font-family: 'Poppins', sans-serif;  
+        background: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);  
+        overflow-x: hidden;  
+        color: var(--text);  
+    }  
+
+    /* Floating Hearts Background */  
+    .heart-bg {  
+        position: fixed;  
+        top: 0; left: 0; width: 100%; height: 100%;  
+        pointer-events: none;  
+        z-index: -1;  
+    }  
+
+    .floating-heart {  
+        position: absolute;  
+        color: var(--primary);  
+        opacity: 0.6;  
+        animation: float 6s infinite linear;  
+    }
+
+.img-top {
+object-position: top;
+}
+
+@keyframes float {  
+        0% { transform: translateY(100vh) scale(0); opacity: 0; }  
+        50% { opacity: 0.8; }  
+        100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }  
+    }  
+
+    /* Entry Section: Envelope */  
+    #entry-screen {  
+        height: 100vh;  
+        display: flex;  
+        justify-content: center;  
+        align-items: center;  
+        background: radial-gradient(circle, #fff5f7 0%, #ffdee9 100%);  
+        transition: opacity 1s ease;  
+    }  
+
+    .envelope-wrapper { cursor: pointer; perspective: 1000px; }  
+
+    .envelope {  
+        position: relative;  
+        width: 280px;  
+        height: 180px;  
+        background: #ff8fa3;  
+        border-bottom-left-radius: 10px;  
+        border-bottom-right-radius: 10px;  
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);  
+    }  
+
+    .envelope::before {  
+        content: "";  
+        position: absolute;  
+        top: 0; z-index: 2;  
+        border-left: 140px solid transparent;  
+        border-right: 140px solid transparent;  
+        border-top: 100px solid #ffafbd;  
+        transform-origin: top;  
+        transition: transform 0.6s ease;  
+    }  
+
+    .envelope.open::before { transform: rotateX(180deg); }  
+
+    .letter {  
+        position: absolute;  
+        bottom: 0; left: 10px;  
+        width: 260px; height: 160px;  
+        background: white;  
+        padding: 20px;  
+        text-align: center;  
+        transition: transform 0.8s ease;  
+        z-index: 1;  
+    }  
+
+    .envelope.open .letter { transform: translateY(-120px); }  
+
+    /* Main Content (Hidden Initially) */  
+    #main-content { display: none; opacity: 0; }  
+
+    section {  
+        min-height: 100vh;  
+        padding: 40px 20px;  
+        display: flex;  
+        flex-direction: column;  
+        justify-content: center;  
+        align-items: center;  
+        text-align: center;  
+    }  
+
+    .glass-card {  
+        background: rgba(255, 255, 255, 0.4);  
+        backdrop-filter: blur(10px);  
+        border-radius: 20px;  
+        padding: 30px;  
+        max-width: 500px;  
+        border: 1px solid rgba(255, 255, 255, 0.5);  
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);  
+        transform: translateY(30px);  
+        opacity: 0;  
+        transition: 1s ease;  
+    }  
+
+    .visible .glass-card { transform: translateY(0); opacity: 1; }  
+
+    h2 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }  
+
+    /* Gallery */  
+    .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* mobile 2 columns */
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.memory-img {
+    width: 100%;
+    aspect-ratio: 1 / 1; /* perfect square */
+    object-fit: cover; /* image crop hogi but distort nahi hogi */
+    border-radius: 12px;
+}
+
+.img-placeholder {  
+        width: 100%; height: 150px;  
+        background: #ffe4e9;  
+        border-radius: 10px;  
+        display: flex; align-items: center; justify-content: center;  
+        font-size: 0.8rem; color: #ff8fa3;  
+    }  
+
+    /* Video Section */  
+    .video-container {  
+        width: 100%; max-width: 350px;  
+        border-radius: 20px;  
+        overflow: hidden;  
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);  
+    }  
+
+    /* Proposal Section */  
+    .proposal-btns {  
+        margin-top: 30px;  
+        position: relative;  
+        height: 100px;  
+        width: 100%;  
+    }  
+
+    .btn {  
+        padding: 15px 40px;  
+        border: none;  
+        border-radius: 50px;  
+        font-weight: 600;  
+        cursor: pointer;  
+        transition: 0.3s;  
+        position: absolute;  
+    }  
+
+    #yes-btn {  
+        background: var(--primary);  
+        color: white;  
+        left: 50%;  
+        transform: translateX(-110%);  
+        box-shadow: 0 10px 20px rgba(255, 117, 140, 0.4);  
+    }  
+
+    #no-btn {  
+        background: white;  
+        color: var(--primary);  
+        left: 50%;  
+        transform: translateX(10%);  
+    }  
+
+    /* Modal */  
+    #success-modal {  
+        position: fixed;  
+        top: 0; left: 0; width: 100%; height: 100%;  
+        background: rgba(0,0,0,0.5);  
+        display: none;  
+        justify-content: center;  
+        align-items: center;  
+        z-index: 1000;  
+    }  
+
+    .modal-content {  
+        background: white;  
+        padding: 40px;  
+        border-radius: 20px;  
+        text-align: center;  
+        animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);  
+    }  
+
+    @keyframes popIn {  
+        0% { transform: scale(0.5); }  
+        100% { transform: scale(1); }  
+    }  
+
+    .typewriter {  
+        overflow: hidden;  
+        border-right: .15em solid var(--primary);  
+        white-space: nowrap;  
+        margin: 0 auto;  
+        letter-spacing: .05em;  
+        animation: typing 3.5s steps(40, end), blink-caret .75s step-end infinite;  
+    }  
+
+    @keyframes typing { from { width: 0 } to { width: 100% } }  
+    @keyframes blink-caret { from, to { border-color: transparent } 50% { border-color: var(--primary); } }
+
+#gift-btn {
+    margin-top: 20px;
+    background: var(--primary);
+    color: white;
+    position: relative;
+    left: auto;
+    transform: none;
+}
+
+#flower-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    margin-top: 20px;
+    overflow: hidden;
+}
+
+.flower {
+    position: absolute;
+    font-size: 30px;
+    animation: bloom 2s ease forwards;
+}
+
+@keyframes bloom {
+    0% {
+        transform: scale(0) translateY(50px);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1.2) translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Scroll Arrow */
+.scroll-arrow {
+    margin-top: 40px;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+    font-size: 2rem;
+    color: var(--primary);
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.scroll-arrow:hover {
+    opacity: 1;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-8px);
+    }
+}  
+
+</style>
+
+</head>  
+<body>  <div class="heart-bg" id="heart-bg"></div>  
+
+<div id="entry-screen">  
+    <div class="envelope-wrapper" onclick="openEnvelope()">  
+        <div class="envelope" id="envelope">  
+            <div class="letter">  
+                <p style="font-family: 'Dancing Script', cursive; font-size: 1.2rem;">Click to Open ❤️</p>  
+            </div>  
+        </div>  
+    </div>  
+</div>  
+
+<div id="main-content">  
+      
+    <section id="intro">  
+        <div class="glass-card">  
+            <h2>Hey Bestie...</h2>  
+            <p id="typing-text">Tum sirf meri best friend nahi ho...</p>  
+            <p style="margin-top: 15px;">You are my safe place ❤️</p>  
+        </div>  
+        <div class="scroll-arrow" onclick="document.getElementById('memories').scrollIntoView({behavior: 'smooth'})">↓</div>
+    </section>  
+
+   <section id="memories">  
+<div class="glass-card">  
+    <h2>Moments I Admire About You</h2>  
+    <p>Sach bolu... in sab tasveeron me mujhe sirf tum hi dikhti ho ❤️  
+Har ek photo me ek alag si baat hai... ek alag si smile...  
+aur pata nahi kyun, par inhe dekh ke dil automatically khush ho jata hai 💫 
+Shayad ye sirf photos hain...  
+par mere liye, ye tum ho... aur tum mere liye special ho 🥺❤️</p>  
+    <div class="gallery">  
+        <img src="https://i.ibb.co/21Q08z2d/IMG-20260426-151235-890.jpg" alt="Moment 1" class="memory-img">  
+        <img src="https://i.ibb.co/HJ13ssk/IMG-20260422-165600.png" alt="Moment 2" class="memory-img img-top">  
+        <img src="https://i.ibb.co/qvPLkgm/IMG-20260421-214328.jpg" alt="Moment 3" class="memory-img">  
+        <img src="https://i.ibb.co/7dsWYx44/IMG-20260419-202723-514.jpg" alt="Moment 4" class="memory-img">  
+    </div>  
+</div>
+<div class="scroll-arrow" onclick="document.getElementById('video').scrollIntoView({behavior: 'smooth'})">↓</div>
+</section>  <section id="video">  
+        <div class="glass-card">  
+            <h2>A Little Message</h2>  
+            <div class="video-container">  
+                <video id="myVideo" width="100%" preload="auto" loop muted playsinline>  
+                    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">  
+                    Your browser does not support the video tag.  
+                </video>  
+            </div>  
+            <p style="margin-top:15px; font-style: italic;">"Just look at how far we've come..."</p>  
+        </div>  
+        <div class="scroll-arrow" onclick="document.getElementById('gift').scrollIntoView({behavior: 'smooth'})">↓</div>
+    </section>  
+
+<section id="gift">
+    <div class="glass-card">
+        <h2>This is For You 🌸</h2>
+        <p>Chhota sa gift hai... par dil se hai ❤️</p>
+
+        <button class="btn" id="gift-btn" onclick="showGift()">
+            Open Your Gift 🎁
+        </button>
+
+        <div id="gift-container" style="display: none; margin-top: 20px; text-align: center;">
+            <img src="https://i.ibb.co/CpyhRSyy/Screenshot-2026-0430-014846.png" alt="Special Gift" style="max-width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <p style="margin-top: 15px; font-size: 1.1rem; color: var(--primary); font-weight: 500;">Apna address mujhe send kar do naa… taaki main yeh chhota sa gift tum tak bhej saku, bas tumhare liye 💗</p>
+        </div>
+    </div>
+    <div class="scroll-arrow" onclick="document.getElementById('proposal').scrollIntoView({behavior: 'smooth'})">↓</div>
+</section>
+
+    <section id="proposal">  
+        <div class="glass-card">  
+            <h2>One Final Question...</h2>  
+            <p>Life is better with you by my side. No filters, no drama, just us.</p>  
+            <h3 style="margin-top: 20px; font-size: 1.8rem;">Will You Be Mine? ❤️</h3>  
+              
+            <div class="proposal-btns">  
+                <button class="btn" id="yes-btn" onclick="celebrate()">YES</button>
+                <button class="btn" id="no-btn" onmouseover="moveNoButton()" onclick="moveNoButton()">NO</button>  
+            </div>  
+        </div>  
+    </section>  
+
+</div>  
+
+<div id="success-modal">  
+    <div class="modal-content">  
+        <h2 style="font-size: 3rem;">Yayyy! 🥰</h2>  
+        <p>Thank You ❤️ You've made me the happiest person in the world!</p>  
+        <button class="btn" style="position: relative; margin-top: 20px; background: var(--primary); color: white;" onclick="location.reload()">Forever? ❤️</button>  
+    </div>  
+</div>  
+
+<audio id="bg-music" loop>  
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">  
+</audio>  
+
+<script>  
+    // 1. Create Floating Hearts  
+    function createHearts() {  
+        const container = document.getElementById('heart-bg');  
+        for(let i=0; i<25; i++) {  
+            const heart = document.createElement('div');  
+            heart.classList.add('floating-heart');  
+            heart.innerHTML = '❤️';  
+            heart.style.left = Math.random() * 100 + 'vw';  
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';  
+            heart.style.animationDelay = Math.random() * 5 + 's';  
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';  
+            container.appendChild(heart);  
+        }  
+    }  
+    createHearts();  
+
+    // 2. Open Envelope  
+    function openEnvelope() {  
+        const env = document.getElementById('envelope');  
+        const music = document.getElementById('bg-music');  
+        env.classList.add('open');  
+          
+        // Try to play music  
+        music.play().catch(() => console.log("Music needs interaction"));  
+
+        setTimeout(() => {  
+            document.getElementById('entry-screen').style.opacity = '0';  
+            setTimeout(() => {  
+                document.getElementById('entry-screen').style.display = 'none';  
+                document.getElementById('main-content').style.display = 'block';  
+                setTimeout(() => {  
+                    document.getElementById('main-content').style.opacity = '1';  
+                    observeScroll();  
+                }, 50);  
+            }, 1000);  
+        }, 1500);  
+    }  
+
+    // 3. Scroll Observer for Animations  
+    function observeScroll() {  
+        const observer = new IntersectionObserver((entries) => {  
+            entries.forEach(entry => {  
+                if(entry.isIntersecting) {  
+                    entry.target.classList.add('visible');  
+                    // Auto-play video logic  
+                    const video = entry.target.querySelector('video');  
+                    if(video) video.play();  
+                } else {  
+                    const video = entry.target.querySelector('video');  
+                    if(video) video.pause();  
+                }  
+            });  
+        }, { threshold: 0.3 });  
+
+        document.querySelectorAll('section').forEach(section => observer.observe(section));  
+    }  
+
+    // 4. Smart No Button  
+    function moveNoButton() {  
+        const btn = document.getElementById('no-btn');  
+        const x = Math.random() * (window.innerWidth - 100);  
+        const y = Math.random() * (window.innerHeight - 50);  
+          
+        btn.style.position = 'fixed';  
+        btn.style.left = x + 'px';  
+        btn.style.top = y + 'px';  
+        btn.style.transform = 'none';  
+    }  
+
+    // 5. YES Button Celebration
+function celebrate() {  
+        document.getElementById('success-modal').style.display = 'flex';  
+        // Simple Confetti effect using hearts  
+        for(let i=0; i<50; i++) {  
+            setTimeout(createBurstHeart, i * 50);  
+        }  
+    }  
+
+    function createBurstHeart() {  
+        const heart = document.createElement('div');  
+        heart.innerHTML = '💖';  
+        heart.style.position = 'fixed';  
+        heart.style.left = '50%';  
+        heart.style.top = '50%';  
+        heart.style.fontSize = '2rem';  
+        heart.style.zIndex = '2000';  
+        heart.style.transition = '2s';  
+        document.body.appendChild(heart);  
+
+        const destX = (Math.random() - 0.5) * 1000;  
+        const destY = (Math.random() - 0.5) * 1000;  
+
+        setTimeout(() => {  
+            heart.style.transform = `translate(${destX}px, ${destY}px) scale(0)`;  
+            heart.style.opacity = '0';  
+        }, 50);  
+
+        setTimeout(() => heart.remove(), 2000);  
+    }
+
+function showGift() {
+    const container = document.getElementById("gift-container");
+    container.style.display = "block";
+    
+    // Hide the button after showing the gift
+    document.getElementById("gift-btn").style.display = "none";
+}  
+</script>
+
+</body>  
+</html>  
